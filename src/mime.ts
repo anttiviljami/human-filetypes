@@ -3,7 +3,7 @@ import { mimeData, FileKind } from './data';
 export const fromMime = (input: string): FileKind => {
   if (!input) return FileKind.Unknown;
 
-  const mime = `${input}`.toLowerCase().trim();
+  const mime = `${input}`.toLowerCase().split(';')[0].trim();
 
   // human readable mime types image/ video/ audio/ font/
   const [type] = mime.split('/');

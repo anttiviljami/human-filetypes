@@ -128,6 +128,21 @@ describe('mime', () => {
         expect(fromMime(input as string)).toBe(expected);
       });
     });
+
+    describe('with parameters', () => {
+      test.each([
+        ['text/plain; charset=utf-8', FileKind.Text],
+        ['text/csv; charset=utf-8', FileKind.Spreadsheet],
+        ['application/json; charset=utf-8', FileKind.Text],
+        ['application/pdf; charset=binary', FileKind.Document],
+        ['image/png; charset=binary', FileKind.Image],
+        ['TEXT/PLAIN ; charset=UTF-8', FileKind.Text],
+        ['application/json; charset=utf-8; boundary=foo', FileKind.Text],
+        ['; charset=utf-8', FileKind.Unknown],
+      ])('%s should return %s', function (input, expected) {
+        expect(fromMime(input)).toBe(expected);
+      });
+    });
   });
 
   describe('getMimeTypes', () => {
